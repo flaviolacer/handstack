@@ -59,6 +59,10 @@ Call `GET /auth/session` with the access token and confirm that it returns the e
 
 ## Troubleshooting
 
+If the browser blocks a local login, check the HTTP origin and configured Web port (default
+`3000`). The API allows `localhost` and `127.0.0.1`. Outside production it also allows
+`172.21.43.177` and `192.168.15.15`. Other LAN addresses and ports are not covered.
+
 - HTTP 401 during login means the username/password pair is invalid or the user is disabled.
 - HTTP 403 during refresh means the CSRF header is missing.
 - A replayed refresh credential revokes its session; perform a new login.

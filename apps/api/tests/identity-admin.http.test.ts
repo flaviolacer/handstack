@@ -6,7 +6,7 @@ import { AuditRuntimeService } from '../src/audit/audit-runtime.service.js';
 import { createApplication } from '../src/main.js';
 
 const organizationId = 'identity-admin-organization';
-const password = 'identity admin password long enough';
+const password = crypto.randomUUID();
 
 describe('identity administration HTTP contract', () => {
   let app: NestFastifyApplication;
@@ -235,7 +235,7 @@ describe('identity administration HTTP contract', () => {
       method: 'POST',
       url: `/organizations/${organizationId}/identity/break-glass/break-glass-user`,
       headers: authorization,
-      payload: { password: 'break glass password at least twenty characters' },
+      payload: { password: crypto.randomUUID() },
     });
     expect(enabled.statusCode).toBe(201);
     expect(enabled.json()).toEqual({ enabled: true });

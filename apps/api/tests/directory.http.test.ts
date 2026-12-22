@@ -5,7 +5,7 @@ import { AuthRuntimeService } from '../src/auth/auth-runtime.service.js';
 import { createApplication } from '../src/main.js';
 
 const organizationId = 'directory-http-organization';
-const password = 'directory admin password long enough';
+const password = crypto.randomUUID();
 
 describe('tenant-scoped directory HTTP contract', () => {
   let app: NestFastifyApplication;

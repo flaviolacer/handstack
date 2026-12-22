@@ -62,7 +62,7 @@ spec:
           labelSelector: { matchLabels: { app: handstack-api } }
       containers:
         - name: api
-          image: ghcr.io/handstack/api:latest
+          image: ghcr.io/handstack/api:0.1.0
           ports: [{ containerPort: 3001 }]
           envFrom:
             - configMapRef: { name: handstack-config }
@@ -97,7 +97,7 @@ spec:
           labelSelector: { matchLabels: { app: handstack-web } }
       containers:
         - name: web
-          image: ghcr.io/handstack/web:latest
+          image: ghcr.io/handstack/web:0.1.0
           ports: [{ containerPort: 3000 }]
           env: [{ name: HANDSTACK_API_URL, value: http://handstack-api:3001 }]
           readinessProbe: { httpGet: { path: /, port: 3000 }, periodSeconds: 10 }
@@ -121,7 +121,7 @@ spec:
           labelSelector: { matchLabels: { app: worker-workflows } }
       containers:
         - name: worker
-          image: ghcr.io/handstack/worker:latest
+          image: ghcr.io/handstack/worker:0.1.0
           args: ['workflow-executions']
           envFrom:
             - configMapRef: { name: handstack-config }
@@ -163,7 +163,7 @@ spec:
           labelSelector: { matchLabels: { app: worker-documents } }
       containers:
         - name: worker
-          image: ghcr.io/handstack/worker:latest
+          image: ghcr.io/handstack/worker:0.1.0
           args: ['documents']
           envFrom:
             - configMapRef: { name: handstack-config }
@@ -189,7 +189,7 @@ spec:
           labelSelector: { matchLabels: { app: worker-indexing } }
       containers:
         - name: worker
-          image: ghcr.io/handstack/worker:latest
+          image: ghcr.io/handstack/worker:0.1.0
           args: ['indexing']
           envFrom:
             - configMapRef: { name: handstack-config }
@@ -215,7 +215,7 @@ spec:
           labelSelector: { matchLabels: { app: worker-billing } }
       containers:
         - name: worker
-          image: ghcr.io/handstack/worker:latest
+          image: ghcr.io/handstack/worker:0.1.0
           args: ['billing']
           envFrom:
             - configMapRef: { name: handstack-config }
@@ -288,7 +288,7 @@ spec:
           labelSelector: { matchLabels: { app: handstack-mcp } }
       containers:
         - name: mcp
-          image: ghcr.io/handstack/api:latest
+          image: ghcr.io/handstack/api:0.1.0
           args: ['mcp-server']
           ports: [{ containerPort: 3001 }]
           envFrom:
@@ -365,7 +365,7 @@ spec:
         ]
       containers:
         - name: worker
-          image: ghcr.io/handstack/worker:latest
+          image: ghcr.io/handstack/worker:0.1.0
           args: ['agents']
           envFrom:
             - configMapRef: { name: handstack-config }
@@ -526,7 +526,7 @@ spec:
         ]
       containers:
         - name: worker
-          image: ghcr.io/handstack/worker:latest
+          image: ghcr.io/handstack/worker:0.1.0
           args: ['embeddings']
           envFrom:
             - configMapRef: { name: handstack-config }
@@ -556,7 +556,7 @@ spec:
         ]
       containers:
         - name: worker
-          image: ghcr.io/handstack/worker:latest
+          image: ghcr.io/handstack/worker:0.1.0
           args: ['plugins']
           envFrom:
             - configMapRef: { name: handstack-config }
@@ -586,7 +586,7 @@ spec:
         ]
       containers:
         - name: worker
-          image: ghcr.io/handstack/worker:latest
+          image: ghcr.io/handstack/worker:0.1.0
           args: ['webhooks']
           envFrom:
             - configMapRef: { name: handstack-config }
@@ -616,7 +616,7 @@ spec:
         ]
       containers:
         - name: worker
-          image: ghcr.io/handstack/worker:latest
+          image: ghcr.io/handstack/worker:0.1.0
           args: ['audit']
           envFrom:
             - configMapRef: { name: handstack-config }
@@ -646,7 +646,7 @@ spec:
         ]
       containers:
         - name: worker
-          image: ghcr.io/handstack/worker:latest
+          image: ghcr.io/handstack/worker:0.1.0
           args: ['cleanup']
           envFrom:
             - configMapRef: { name: handstack-config }

@@ -9,7 +9,7 @@ import { AgentRuntimeService } from '../src/agents/agent-runtime.service.js';
 import { WorkflowRuntimeService } from '../src/workflows/workflow-runtime.service.js';
 
 const organizationId = 'model-admin-organization';
-const password = 'model admin password long enough';
+const password = crypto.randomUUID();
 
 describe('model administration HTTP contract', () => {
   let app: NestFastifyApplication;

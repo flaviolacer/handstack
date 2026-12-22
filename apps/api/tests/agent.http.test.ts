@@ -9,7 +9,7 @@ describe('public agent HTTP contract', () => {
   let app: NestFastifyApplication;
   let token: string;
   const organizationId = 'agent-http-organization';
-  const password = 'agent http password long enough';
+  const password = crypto.randomUUID();
 
   beforeAll(async () => {
     process.env.HANDSTACK_DATABASE_ADAPTER = 'sqlite';

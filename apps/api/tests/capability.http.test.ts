@@ -13,7 +13,7 @@ describe('capability HTTP contract', () => {
   let token: string;
   let consentToken: string;
   const organizationId = 'capability-http-organization';
-  const password = 'capability administrator password long enough';
+  const password = crypto.randomUUID();
 
   beforeAll(async () => {
     process.env.HANDSTACK_DATABASE_ADAPTER = 'sqlite';

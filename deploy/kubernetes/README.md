@@ -5,8 +5,9 @@ class stateless and independently scalable. Supply production secrets (database,
 object storage and signing keys) through an external SecretProvider; they are intentionally absent
 from this manifest.
 
-Apply with `kubectl apply -f deploy/kubernetes/handstack.yaml`, then configure an Ingress/WAF and
-replace image tags with immutable digests. HPAs cover Web, API and MCP CPU; KEDA ScaledObjects
+The baseline uses version `0.1.0` to match Helm. Before deployment, replace the example tags
+with verified image digests, apply `kubectl apply -f deploy/kubernetes/handstack.yaml` and configure
+an Ingress/WAF. HPAs cover Web, API and MCP CPU. KEDA ScaledObjects
 provide Redis/BullMQ backlog hooks for workers (install KEDA and set `REDIS_URL`). Pod disruption
 budgets, default-deny network policy, resource requests/limits, topology spread and graceful
 termination are included as safe defaults. Readiness uses `/health/ready`, while liveness uses

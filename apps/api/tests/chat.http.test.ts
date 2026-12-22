@@ -11,7 +11,7 @@ import { createApplication } from '../src/main.js';
 import { vi } from 'vitest';
 
 const organizationId = 'chat-http-organization';
-const password = 'chat http password long enough';
+const password = crypto.randomUUID();
 const attachmentStoragePath = '.handstack-data/test-chat-http-attachments';
 
 function multipart(filename: string, mimeType: string, content: string) {

@@ -5,7 +5,7 @@ import { AuthRuntimeService } from '../src/auth/auth-runtime.service.js';
 import { createApplication } from '../src/main.js';
 
 const organizationId = 'gateway-http-organization';
-const password = 'gateway administrator password long enough';
+const password = crypto.randomUUID();
 
 describe('gateway virtual API key HTTP contract', () => {
   let app: NestFastifyApplication;

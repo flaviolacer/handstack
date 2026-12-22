@@ -19,6 +19,9 @@ Use the official chart in `deploy/helm/handstack` for production. The fixed
 keep no request state in local memory; shared state belongs in the primary database, Redis HA,
 object storage or the encrypted secret provider.
 
+The example manifest uses versioned images that match the Helm defaults. Replace the tags with
+verified SHA-256 digests before deployment.
+
 ## Prerequisites
 
 - PostgreSQL/Mongo cluster, Redis HA, object storage and external secrets.

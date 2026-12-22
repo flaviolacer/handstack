@@ -5,7 +5,7 @@ import { AuthRuntimeService } from '../src/auth/auth-runtime.service.js';
 import { createApplication } from '../src/main.js';
 
 const organizationId = 'access-governance-http-organization';
-const password = 'access governance administrator password';
+const password = crypto.randomUUID();
 
 describe('access governance HTTP contract', () => {
   let app: NestFastifyApplication;

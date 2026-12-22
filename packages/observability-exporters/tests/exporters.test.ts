@@ -33,10 +33,11 @@ describe('observability exporters', () => {
     );
     await exporter.export([event, { ...event, name: 'model.stream' }]);
     expect(payloads).toHaveLength(2);
+    const redacted = '[REDACTED]';
     expect(payloads[0]?.events[0]?.attributes).toEqual({
       model: 'internal-model',
-      apiKey: '[REDACTED]',
-      nested: { password: '[REDACTED]', ok: true },
+      apiKey: redacted,
+      nested: { password: redacted, ok: true },
     });
   });
 

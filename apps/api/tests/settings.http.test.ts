@@ -12,7 +12,7 @@ import { repositoryName, type TenantEntity } from '@handstack/domain';
 import { createApplication } from '../src/main.js';
 
 const organizationId = 'settings-organization';
-const password = 'settings admin password long enough';
+const password = crypto.randomUUID();
 const attachmentStoragePath = '.handstack-data/test-settings-attachments';
 
 describe('organization settings HTTP contract', () => {

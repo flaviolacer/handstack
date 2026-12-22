@@ -22,7 +22,7 @@ describe('MCP HTTP contract', () => {
   let app: NestFastifyApplication;
   let token: string;
   const organizationId = 'mcp-http-organization';
-  const password = 'mcp administrator password long enough';
+  const password = crypto.randomUUID();
   const originalMcpTimeout = process.env.HANDSTACK_MCP_TIMEOUT_MS;
 
   beforeAll(async () => {

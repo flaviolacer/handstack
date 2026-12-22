@@ -7,7 +7,7 @@ import { EventBusRuntimeService } from '../src/core/event-bus-runtime.service.js
 import { operationQueueOptions } from '../src/operations/operations-runtime.service.js';
 import { createApplication } from '../src/main.js';
 
-const password = 'operations password long enough';
+const password = crypto.randomUUID();
 const organizations = ['operations-org-a', 'operations-org-b'] as const;
 
 describe('asynchronous operations HTTP contract', () => {

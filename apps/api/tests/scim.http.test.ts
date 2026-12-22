@@ -7,7 +7,7 @@ import { ScimRuntimeService } from '../src/scim/scim-runtime.service.js';
 
 const organizationId = 'scim-organization';
 const otherOrganizationId = 'scim-other-organization';
-const password = 'scim admin password long enough';
+const password = crypto.randomUUID();
 
 interface ScimUserResponse {
   readonly id: string;

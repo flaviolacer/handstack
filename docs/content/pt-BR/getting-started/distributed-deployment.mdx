@@ -19,6 +19,9 @@ Use o chart oficial em `deploy/helm/handstack` em produção. O manifesto fixo
 guardam estado local; estado compartilhado fica no banco, Redis HA, object storage ou secret
 provider criptografado.
 
+O manifesto de exemplo usa as mesmas versões de imagem do Helm. Antes do deployment, substitua
+as tags por digests SHA-256 verificados.
+
 ## Prerequisites
 
 - Cluster PostgreSQL/Mongo, Redis HA, object storage e secrets externos.

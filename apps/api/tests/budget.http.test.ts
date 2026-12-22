@@ -8,7 +8,7 @@ describe('budget HTTP contract', () => {
   let app: NestFastifyApplication;
   let token: string;
   const organizationId = 'budget-http-organization';
-  const password = 'budget administrator password long enough';
+  const password = crypto.randomUUID();
 
   beforeAll(async () => {
     process.env.HANDSTACK_DATABASE_ADAPTER = 'sqlite';

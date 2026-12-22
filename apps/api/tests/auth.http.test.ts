@@ -2,10 +2,10 @@ import { IdentityAdministrationService } from '@handstack/identity-service';
 import type { NestFastifyApplication } from '@nestjs/platform-fastify';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { AuthRuntimeService } from '../src/auth/auth-runtime.service.js';
-import { createApplication } from '../src/main.js';
+import { createApplication, localWebOrigins } from '../src/main.js';
 
 const organizationId = 'http-auth-organization';
-const password = 'correct horse battery staple';
+const password = crypto.randomUUID();
 
 function cookieValue(setCookie: string | string[] | undefined): string {
   const value = Array.isArray(setCookie) ? setCookie[0] : setCookie;
@@ -43,11 +43,47 @@ describe('authentication HTTP contract', () => {
     delete process.env.HANDSTACK_TOKEN_PEPPER;
   });
 
+  it('restricts local origins to loopback on the configured web port in production', () => {
+    expect(localWebOrigins(8080, 'production')).toEqual([
+      'http://localhost:8080',
+      'http://127.0.0.1:8080',
+    ]);
+  });
+
+  function preflight(origin: string) {
+    return app.inject({
+      method: 'OPTIONS',
+      url: '/auth/login',
+      headers: {
+        origin,
+        'access-control-request-method': 'POST',
+      },
+    });
+  }
+
+  it.each(['localhost', '127.0.0.1', '172.21.43.177', '192.168.15.15'])(
+    'allows credentialed web requests from %s on the web port',
+    async (host) => {
+      const origin = `http://${host}:3000`;
+      const response = await preflight(origin);
+      expect(response.headers['access-control-allow-origin']).toBe(origin);
+      expect(response.headers['access-control-allow-credentials']).toBe('true');
+    },
+  );
+
+  it.each(['http://192.168.15.16:3000', 'http://192.168.15.15:3001', 'https://example.com'])(
+    'does not grant CORS access to %s',
+    async (origin) => {
+      const response = await preflight(origin);
+      expect(response.headers['access-control-allow-origin']).toBeUndefined();
+    },
+  );
+
   it('keeps refresh credentials out of the response and rotates the hardened cookie', async () => {
     const invalid = await app.inject({
       method: 'POST',
       url: '/auth/login',
-      payload: { organizationId, username: 'ana.silva', password: 'incorrect password' },
+      payload: { organizationId, username: 'ana.silva', password: crypto.randomUUID() },
     });
     expect(invalid.statusCode).toBe(401);
 

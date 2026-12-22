@@ -7,7 +7,7 @@ import { SecretRuntimeService } from '../src/secrets/secret-runtime.service.js';
 import { createApplication } from '../src/main.js';
 
 const organizationId = 'secrets-organization';
-const password = 'secrets admin password long enough';
+const password = crypto.randomUUID();
 
 describe('tenant secret vault HTTP contract', () => {
   let app: NestFastifyApplication;

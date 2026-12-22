@@ -15,6 +15,14 @@ function runtimeConfig() {
   return resolveConfigLayers(configLayerFromEnvironment(process.env), loadConfigFile());
 }
 
+export function localWebOrigins(webPort: number, environment: string | undefined): string[] {
+  const hosts = ['localhost', '127.0.0.1'];
+  if (environment !== 'production') {
+    hosts.push('172.21.43.177', '192.168.15.15');
+  }
+  return hosts.map((host) => `http://${host}:${webPort}`);
+}
+
 export async function createApplication(): Promise<NestFastifyApplication> {
   const config = runtimeConfig();
   const structuredLogger = createLogger({
@@ -31,7 +39,10 @@ export async function createApplication(): Promise<NestFastifyApplication> {
     limits: { files: 1, fileSize: 25 * 1024 * 1024, fields: 4, parts: 5 },
   });
   await app.register(helmet);
-  app.enableCors({ origin: false });
+  app.enableCors({
+    origin: localWebOrigins(config.server.webPort, process.env.NODE_ENV),
+    credentials: true,
+  });
   app.useGlobalFilters(new ProblemDetailsFilter());
   const openApiConfiguration = new DocumentBuilder()
     .setTitle('HandStack API')

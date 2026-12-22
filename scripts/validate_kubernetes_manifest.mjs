@@ -61,6 +61,9 @@ for (const deployment of deployments) {
     failures.push(`${deployment.metadata?.name} is missing topology spread defaults`);
   }
   for (const container of containers) {
+    if (!/(:\d+\.\d+\.\d+|@sha256:[a-f0-9]{64})$/.test(container.image ?? '')) {
+      failures.push(`${deployment.metadata.name} requires a versioned image or SHA-256 digest`);
+    }
     const envFrom = container.envFrom ?? [];
     const names = envFrom.flatMap((entry) => [entry.configMapRef?.name, entry.secretRef?.name]);
     if (deployment.metadata?.name !== 'handstack-web' && !names.includes('handstack-config')) {

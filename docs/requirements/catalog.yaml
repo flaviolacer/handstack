@@ -569,7 +569,7 @@ requirements:
     publicContracts: [AuthController, AccessTokenGuard, AuthenticatedRequest]
     dataEntities: [Session, User]
     securityPrivacyImpact: Refresh tokens are HttpOnly, Secure, SameSite=Strict, path-scoped, rotated and hashed; refresh requires a non-simple CSRF header; protected requests deny revoked sessions and disabled users immediately.
-    acceptanceCriteria: Login never returns a refresh token in JSON; refresh rotates the cookie and rejects CSRF omission and replay; a Bearer token populates tenant-aware authentication context; logout revokes the session and the same access token is rejected.
+    acceptanceCriteria: Credentialed login preflights allow only explicit Web origins on the configured port. Local network development addresses are excluded in production. Login never returns a refresh token in JSON; refresh rotates the cookie and rejects CSRF omission and replay; a Bearer token populates tenant-aware authentication context; logout revokes the session and the same access token is rejected.
     testIds: [HS-T-M2-HTTP-LOGIN-001, HS-T-M2-HTTP-REFRESH-001, HS-T-M2-HTTP-LOGOUT-001]
     testPaths:
       - apps/api/tests/auth.http.test.ts
@@ -1797,7 +1797,7 @@ requirements:
     publicContracts: [DistributedDeploymentManifest, JobQueueName]
     dataEntities: [Deployment, Worker]
     securityPrivacyImpact: Secrets are externalized; replicas share only authenticated database/Redis/object-storage state and probes prevent unhealthy pods receiving traffic.
-    acceptanceCriteria: Manifest contains Web/API/MCP and six worker classes, bounded HPAs cover synchronous workloads, KEDA hooks cover worker backlog, every deployment has resources/probes/graceful termination, and PDB/network policy/topology defaults plus documentation are present.
+    acceptanceCriteria: Manifest contains Web/API/MCP and six worker classes, bounded HPAs cover synchronous workloads, KEDA hooks cover worker backlog, every deployment uses versioned images or SHA-256 digests and has resources/probes/graceful termination, and PDB/network policy/topology defaults plus documentation are present.
     testIds: [HS-T-M23-DEPLOY-001]
     testPaths:
       [

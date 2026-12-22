@@ -59,6 +59,10 @@ Consulte `GET /auth/session` com o access token e confirme os IDs esperados de s
 
 ## Troubleshooting
 
+Se o navegador bloquear o login local, confira a origem HTTP e a porta configurada da Web
+(`3000` por padrão). A API permite `localhost` e `127.0.0.1`. Fora de produção, também permite
+`172.21.43.177` e `192.168.15.15`. A permissão não se estende a outros IPs da rede ou portas.
+
 - HTTP 401 no login indica username/senha inválidos ou usuário desativado.
 - HTTP 403 no refresh indica ausência do header CSRF.
 - O replay de uma credencial de refresh revoga sua sessão; faça novo login.
