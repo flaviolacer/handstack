@@ -32,16 +32,16 @@ describe('service accounts', () => {
     });
     await expect(
       service.authenticate('org-2', issued.account.clientId, issued.secret),
-    ).rejects.toThrowError(ServiceAccountError);
+    ).rejects.toThrow(ServiceAccountError);
     const rotated = await service.rotate('org-1', issued.account.id);
     await expect(
       service.authenticate('org-1', issued.account.clientId, issued.secret),
-    ).rejects.toThrowError(ServiceAccountError);
+    ).rejects.toThrow(ServiceAccountError);
     await service.authenticate('org-1', rotated.account.clientId, rotated.secret);
     await service.revoke('org-1', issued.account.id);
     await expect(
       service.authenticate('org-1', issued.account.clientId, rotated.secret),
-    ).rejects.toThrowError(ServiceAccountError);
+    ).rejects.toThrow(ServiceAccountError);
   });
 
   it('rejects invalid lifecycle and scopes', async () => {

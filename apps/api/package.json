@@ -56,7 +56,7 @@
     "@nestjs/common": "12.7.6",
     "@nestjs/core": "12.7.6",
     "@nestjs/platform-fastify": "12.7.6",
-    "@nestjs/swagger": "12.0.1",
+    "@nestjs/swagger": "12.2.0",
     "@types/nodemailer": "6.4.17",
     "bullmq": "^6.9.0",
     "fastify": "5.12.10",

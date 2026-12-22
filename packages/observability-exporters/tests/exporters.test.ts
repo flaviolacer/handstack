@@ -61,11 +61,11 @@ describe('observability exporters', () => {
       new HttpObservabilityExporter('otlp', {
         send: () => Promise.reject(new Error('network')),
       }).export([event]),
-    ).rejects.toThrowError(ObservabilityExportError);
+    ).rejects.toThrow(ObservabilityExportError);
     await expect(
       new HttpObservabilityExporter('otlp', { send: () => Promise.resolve() }).export([
         { ...event, organizationId: '' },
       ]),
-    ).rejects.toThrowError(ObservabilityExportError);
+    ).rejects.toThrow(ObservabilityExportError);
   });
 });

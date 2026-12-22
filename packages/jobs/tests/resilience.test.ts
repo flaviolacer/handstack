@@ -13,7 +13,7 @@ describe('offline resilience scenarios', () => {
     }
     expect(() =>
       queue.enqueue({ id: 'rejected', payload: {}, idempotencyKey: 'rejected' }),
-    ).toThrowError(BackpressureError);
+    ).toThrow(BackpressureError);
     try {
       queue.enqueue({ id: 'rejected-again', payload: {}, idempotencyKey: 'rejected-again' });
     } catch (error) {

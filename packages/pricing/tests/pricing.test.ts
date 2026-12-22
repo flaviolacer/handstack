@@ -79,7 +79,7 @@ describe('PricingService', () => {
         audioMinutes: 0,
         requests: 0,
       }),
-    ).toThrowError(ValidationError);
+    ).toThrow(ValidationError);
     const service = new PricingService();
     const input = {
       organizationId: 'org-1',
@@ -89,7 +89,7 @@ describe('PricingService', () => {
       fields,
     };
     service.registerModelPricing(input);
-    expect(() => service.registerModelPricing(input)).toThrowError(ValidationError);
+    expect(() => service.registerModelPricing(input)).toThrow(ValidationError);
     expect(() =>
       service.registerProviderPricing({
         organizationId: '',
@@ -97,6 +97,6 @@ describe('PricingService', () => {
         effectiveFrom: new Date(),
         fields,
       }),
-    ).toThrowError(ValidationError);
+    ).toThrow(ValidationError);
   });
 });

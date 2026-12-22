@@ -74,7 +74,7 @@ describe('ModelRouter', () => {
         score: (c) => c.latencyMs ?? 0,
       }).candidate.modelDefinitionId,
     ).toBe('fast');
-    expect(() => router.route({ organizationId: 'org-1', policy: policy('custom') })).toThrowError(
+    expect(() => router.route({ organizationId: 'org-1', policy: policy('custom') })).toThrow(
       RoutingError,
     );
   });
@@ -94,6 +94,6 @@ describe('ModelRouter', () => {
           candidates: [{ modelDefinitionId: 'disabled', providerId: 'p1', enabled: false }],
         },
       }),
-    ).toThrowError(RoutingError);
+    ).toThrow(RoutingError);
   });
 });
