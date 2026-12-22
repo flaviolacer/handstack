@@ -1,3 +1,6 @@
-import { defineConfig } from 'vitest/config';
+import { configDefaults, defineConfig } from 'vitest/config';
 
-export default defineConfig({ esbuild: { jsx: 'automatic' }, test: { environment: 'node' } });
+export default defineConfig({
+  esbuild: { jsx: 'automatic' },
+  test: { environment: 'node', exclude: [...configDefaults.exclude, '**/.next/**'] },
+});

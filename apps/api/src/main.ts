@@ -20,7 +20,7 @@ export function localWebOrigins(webPort: number, environment: string | undefined
   if (environment !== 'production') {
     hosts.push('172.21.43.177', '192.168.15.15');
   }
-  return hosts.map((host) => `http://${host}:${webPort}`);
+  return hosts.map((host) => `http://${host}:${String(webPort)}`);
 }
 
 export async function createApplication(): Promise<NestFastifyApplication> {

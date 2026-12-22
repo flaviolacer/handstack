@@ -19,7 +19,7 @@
     "@handstack/jobs": "file:../../packages/jobs",
     "@handstack/telemetry": "file:../../packages/telemetry",
     "@handstack/webhooks": "file:../../packages/webhooks",
-    "bullmq": "^5.81.4",
+    "bullmq": "^6.9.0",
     "ioredis": "5.11.1"
   }
 }

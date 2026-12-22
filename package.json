@@ -44,6 +44,11 @@
     "test": "turbo run test --filter=./apps/* --filter=./packages/*",
     "typecheck": "turbo run typecheck --filter=./apps/* --filter=./packages/*"
   },
+  "overrides": {
+    "gcp-metadata@8.1.4": {
+      "gaxios": "7.3.1"
+    }
+  },
   "devDependencies": {
     "@eslint/js": "^9.35.0",
     "@next/eslint-plugin-next": "^15.5.2",
