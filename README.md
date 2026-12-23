@@ -30,7 +30,7 @@ boundaries.
 
 ### Requirements
 
-- Node.js 22 or 24 LTS
+- Node.js 22, 24, or 26
 - npm 11
 - Docker Desktop or Docker Engine only when using an infrastructure profile
 

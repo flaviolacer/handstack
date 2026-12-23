@@ -4,7 +4,7 @@ Status: foundation for versioned release certification. Exact production ranges 
 
 | Component                                 | Development baseline                   | Stable-release requirement                   |
 | ----------------------------------------- | -------------------------------------- | -------------------------------------------- |
-| Node.js                                   | 22 and 24 LTS                          | Previous and current supported LTS           |
+| Node.js                                   | 22, 24 and 26                          | Previous and current supported LTS           |
 | Chrome / Edge / Firefox / Safari          | Latest two stable versions             | Automated compatibility suite                |
 | Kubernetes                                | To be certified in M18                 | Minimum and maximum minor versions published |
 | Helm                                      | To be certified in M18                 | Tested chart client versions published       |

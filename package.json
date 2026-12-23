@@ -12,7 +12,7 @@
   "description": "Open-source AI workspace, agent runtime and capability gateway",
   "license": "Apache-2.0",
   "engines": {
-    "node": ">=22 <25"
+    "node": ">=22 <25 || 26.x"
   },
   "scripts": {
     "build": "turbo run build --filter=./apps/* --filter=./packages/*",

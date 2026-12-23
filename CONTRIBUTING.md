@@ -4,7 +4,7 @@ HandStack accepts focused changes that preserve module boundaries, secure defaul
 
 ## Development setup
 
-Use Node.js 22 or 24 and npm 11. Use yarn only when `yarn.lock` exists.
+Use Node.js 22, 24, or 26 and npm 11. Use yarn only when `yarn.lock` exists.
 
 ```sh
 npm install
